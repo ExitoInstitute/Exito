@@ -5986,13 +5986,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div aria-label="Resumen rápido de precios" class="plan-shortcut">
 <span><b>Éxito</b> $5,000</span><span><b>VIP</b> $1,500</span><span><b>Básico</b> desde $399</span>
 </div><!-- NOTA FRANK #4: orden Éxito → VIP → Básico (el plan más completo primero, como ancla) y sin etiqueta "Más vendido". El Básico se queda como opción de entrada que hace ver el valor de los otros · Hormozi: presentar primero lo premium para que el resto se vea como mejor trato [$100M Money Models — Anchor Upsell, p. 97] y opción "señuelo" junto a la premium [$100M Money Models — Decoy Offer, p. 53] -->
-<!-- NOTA FRANK #8: los botones de compra son enlaces de pago de Stripe (sin formulario antes de pagar). Sustituir STRIPE_LINK_* por los enlaces reales · Hormozi: menos esfuerzo y espera = más valor [$100M Offers — Value Offer: The Value Equation, p. 62-63] -->
+<!-- NOTA FRANK #8: los botones de compra abren la página de pago de Stripe al instante (sin formulario antes de pagar). El precio lo calcula el Apps Script · Hormozi: menos esfuerzo y espera = más valor [$100M Offers — Value Offer: The Value Equation, p. 62-63] -->
 <div class="plan-grid">
 <article aria-labelledby="exito-title" class="plan-card exito" data-plan-card="EXITO">
 <p class="plan-topline">Seguimiento integral y sesiones privadas</p>
 <h3 class="plan-name" id="exito-title">Plan Éxito <small>Con Esmeralda</small></h3>
 <p class="plan-price">$5,000</p>
-<!-- NOTA FRANK: dos pagos de $2,500: el primero en línea y el segundo 30 días después (plazo pendiente de aprobar). El equipo manda el enlace del segundo pago. --><p class="plan-terms">Pago único · o <a class="text-link" data-buy="EXITO_PAGO1" href="STRIPE_LINK_EXITO_PAGO1">dos pagos de $2,500 →</a></p>
+<!-- NOTA FRANK: dos pagos de $2,500: el primero en línea y el segundo 30 días después (plazo pendiente de aprobar). El equipo manda el enlace del segundo pago. --><p class="plan-terms">Pago único · o <a class="text-link" data-buy="EXITO_PAGO1" href="#llamada">dos pagos de $2,500 →</a></p>
 <!-- NOTA FRANK #6: escasez real: Esmeralda atiende 1 familia por semana en el Plan Éxito · Hormozi: la escasez honesta es la más ética: define tu capacidad y anúnciala [$100M Offers — Enhancing the Offer: Scarcity, p. 106] -->
 <p class="ff-scarcity">Esmeralda atiende 1 familia por semana en este plan: solo 4 familias al mes.</p>
 <p class="pitch">Para que Esmeralda te acompañe de principio a fin, con el Deed Transfer de tu casa principal incluido.</p>
@@ -6008,9 +6008,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <li><strong>Diccionario del Trust:</strong> las palabras en inglés de tus documentos, en español sencillo. <em>Valor $50</em></li>
 </ul></div>
 <div class="plan-bottom">
-<a class="btn btn-light" data-buy="EXITO" href="STRIPE_LINK_EXITO">ELEGIR PLAN ÉXITO · $5,000</a>
+<a class="btn btn-light" data-buy="EXITO" href="#llamada">ELEGIR PLAN ÉXITO · $5,000</a>
 </div><details aria-label="Detalles del Plan Éxito" class="plan-full-details"><summary>VER TODO LO QUE INCLUYE</summary>
-<div class="details-body"><p class="exito-installments">Puedes pagar $5,000 de una vez o en dos pagos de $2,500: <a class="text-link" data-buy="EXITO_PAGO1" href="STRIPE_LINK_EXITO_PAGO1">paga el primero aquí</a> y el segundo 30 días después.</p>
+<div class="details-body"><p class="exito-installments">Puedes pagar $5,000 de una vez o en dos pagos de $2,500: <a class="text-link" data-buy="EXITO_PAGO1" href="#llamada">paga el primero aquí</a> y el segundo 30 días después.</p>
 <ul style="margin:0;padding-left:19px">
 <li>Living Trust Package de cinco documentos.</li>
 <li>Tres reuniones privadas con Esmeralda, de hasta una hora cada una.</li>
@@ -6042,7 +6042,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <li><strong>Diccionario del Trust:</strong> las palabras en inglés de tus documentos, en español sencillo. <em>Valor $50</em></li>
 </ul></div>
 <div class="plan-bottom">
-<a class="btn btn-primary" data-buy="VIP" href="STRIPE_LINK_VIP">ELEGIR VIP · $1,500</a>
+<a class="btn btn-primary" data-buy="VIP" href="#llamada">ELEGIR VIP · $1,500</a>
 </div><details aria-label="Detalles del Plan VIP" class="plan-full-details"><summary>VER TODO LO QUE INCLUYE</summary>
 <div class="details-body">
 <ul style="margin:0;padding-left:19px">
@@ -6064,7 +6064,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div class="plan-rule"></div>
 <ul class="plan-mini"><li>Cinco documentos.</li><li>Acceso a Trust &amp; Will.</li><li>Tú introduces tus datos, a tu ritmo.</li><li>Sin reuniones, revisión, bonos ni garantía del equipo.</li></ul>
 <div class="plan-bottom">
-<a class="btn btn-primary" data-buy="BASICO_INDIVIDUAL" href="STRIPE_LINK_BASICO_INDIVIDUAL" id="buyBasic">ELEGIR BÁSICO</a>
+<a class="btn btn-primary" data-buy="BASICO_INDIVIDUAL" href="#llamada" id="buyBasic">ELEGIR BÁSICO</a>
 </div><details aria-label="Detalles del Plan Básico" class="plan-full-details"><summary>VER DETALLES DEL PLAN</summary>
 <div class="details-body">
 <ul style="margin:0;padding-left:19px">
@@ -6146,7 +6146,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <li><span>04</span>Ayuda en formalización, según ubicación y modalidad.</li>
 <li><span>05</span>Carpeta impresa, organizada y enviada, más 4 bonos (valor $350).</li>
 </ol>
-<p class="detail-disclaimer"><strong>Solo 4 familias al mes.</strong> <a class="text-link" data-buy="EXITO" href="STRIPE_LINK_EXITO">Elegir Plan Éxito →</a></p>
+<p class="detail-disclaimer"><strong>Solo 4 familias al mes.</strong> <a class="text-link" data-buy="EXITO" href="#llamada">Elegir Plan Éxito →</a></p>
 </div>
 </div>
 </section><section aria-labelledby="livingFitHeading" class="section compact-fit" id="para-quien-living-trust">
@@ -6323,7 +6323,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p>Los gastos de notario, registro, condado y otros servicios externos se pagan aparte.</p>
 <!-- NOTA FRANK #14: botón para comprar solo el Deed Transfer (por ejemplo, si ya tienes tu Trust). -->
 <div class="trust-deed-actions">
-<a class="btn btn-dark" data-buy="DEED_TRANSFER" href="STRIPE_LINK_DEED_TRANSFER">AGREGAR DEED TRANSFER · $1,000</a>
+<a class="btn btn-dark" data-buy="DEED_TRANSFER" href="#llamada">AGREGAR DEED TRANSFER · $1,000</a>
 <a class="deed-call-link" href="#llamada">¿Dudas sobre tu propiedad? Llamada gratis</a>
 </div>
 </div>
@@ -6641,7 +6641,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- NOTA FRANK #16: sesión con abono (Rollover Upsell) y enlace de pago para quien ya tiene la sesión confirmada por el equipo [$100M Money Models — Rollover Upsell, p. 104] -->
 <p><strong>Los $250 se abonan</strong> si en 30 días compras el Plan VIP o el Plan Éxito.</p>
 <p class="session-important"><strong>Importante:</strong> Esta reunión es para hablar de tus dudas y conocer opciones generales. No recibirás consejos legales, de impuestos o de dinero para tu caso. Tampoco se preparan ni revisan documentos legales.</p>
-<p class="ff-pay-session">¿El equipo ya te confirmó la sesión?<br/><a class="btn btn-primary" data-buy="SESION_250" href="STRIPE_LINK_SESION_250">PAGAR MI SESIÓN · $250</a></p>
+<p class="ff-pay-session">¿El equipo ya te confirmó la sesión?<br/><a class="btn btn-primary" data-buy="SESION_250" href="#llamada">PAGAR MI SESIÓN · $250</a></p>
 </div>
 </div>
 <div class="form-card session-prequal-card">
@@ -6760,14 +6760,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       if(el){el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
     }
   }
+  function avisoPago(texto){
+    let d=$("payMsg");
+    if(!d){d=document.createElement("div");d.id="payMsg";d.setAttribute("role","alert");
+      d.style.cssText="position:fixed;left:16px;right:16px;bottom:96px;z-index:9998;max-width:560px;margin:0 auto;background:#22281b;color:#fff;border-radius:12px;padding:16px 18px;font:17px/1.5 Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
+      document.body.appendChild(d);}
+    d.textContent=texto;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>{d.hidden=true},10000);
+  }
+  async function pagar(id,btn){
+    if(!endpointReady){avisoPago("El pago en línea todavía no está activo. Llama al +1 (510) 340-9093 y te ayudamos a pagar.");return;}
+    const label=btn.textContent;
+    const volver=()=>{btn.textContent=label;btn.removeAttribute("aria-busy");btn.style.pointerEvents="";};
+    btn.setAttribute("aria-busy","true");btn.style.pointerEvents="none";btn.textContent="ABRIENDO EL PAGO SEGURO…";
+    try{
+      const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"CHECKOUT",producto:id,propiedades:propertyCount})});
+      const j=await r.json();
+      if(j&&j.ok&&/^https:\/\/checkout\.stripe\.com\//.test(j.url)){setTimeout(volver,4000);location.href=j.url;return;}
+      throw new Error(j&&j.error||"sin respuesta");
+    }catch(err){
+      console.warn("[pago]",err);
+      avisoPago("No pudimos abrir la página de pago. Intenta otra vez o llama al +1 (510) 340-9093.");
+    }
+    volver();
+  }
   function initPricing(){
-    // NOTA FRANK #18: cada botón de compra es un enlace de pago de Stripe. Aquí solo se mide InitiateCheckout (con valor y USD).
+    // NOTA FRANK #18: cada botón de compra pide al Apps Script la página de pago de Stripe (el precio lo calcula el script, con las propiedades de la calculadora) y mide InitiateCheckout.
     const extras={DEED_TRANSFER:1000,SESION_250:250,EXITO_PAGO1:2500};
     document.querySelectorAll("[data-buy]").forEach(button=>{
-      button.addEventListener("click",()=>{
+      button.addEventListener("click",evt=>{
+        evt.preventDefault();
         const id=button.dataset.buy;
         const value=(plans[id]&&plans[id].price)||extras[id]||0;
         if(window.track)window.track("InitiateCheckout",{value:value,currency:"USD",content_name:id});
+        void pagar(id,button);
       });
     });
     // ViewContent: una vez, cuando la persona ve los planes.
@@ -6783,8 +6808,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         const id=button.dataset.variant;
         if(!plans[id])return;
         document.querySelectorAll(".basic-choice").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
-        const links={BASICO_INDIVIDUAL:"STRIPE_LINK_BASICO_INDIVIDUAL",BASICO_PAREJA:"STRIPE_LINK_BASICO_PAREJA"};
-        if($("buyBasic")){$("buyBasic").dataset.buy=id;$("buyBasic").href=links[id];}
+        if($("buyBasic"))$("buyBasic").dataset.buy=id;
         // Selecting a variant only updates the Basic card; choosing its plan confirms it.
         const price=$("basicCardPrice");if(price)price.textContent=money(plans[id].price);
       });

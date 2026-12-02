@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex"/>
+<!-- NOTA FRANK: la misma URL de Apps Script que en LT.html. Sirve para abrir el pago de las mejoras. -->
+<meta content="" name="exito-form-endpoint"/>
 <title>Gracias · Éxito Institute</title>
 <!-- NOTA FRANK: página de gracias. Stripe redirige aquí después de pagar, por ejemplo gracias.html?plan=vip&v=1500. Dispara Purchase en el píxel (solo si la persona aceptó cookies). -->
 <style>
@@ -44,7 +46,7 @@ footer a,footer button{margin-right:14px}
 </ol>
 </section>
 
-<!-- NOTA FRANK: oferta justo después de pagar. Cambia según lo que la persona compró (?plan=). Hormozi: la mejor venta es resolver el siguiente problema en el momento en que el cliente lo ve [$100M Money Models — Classic Upsell, p. 81] y abonar lo que ya pagó a algo mayor [$100M Money Models — Rollover Upsell, p. 104]. Los enlaces STRIPE_LINK_* se crean según la guía STRIPE.md. -->
+<!-- NOTA FRANK: oferta justo después de pagar. Cambia según lo que la persona compró (?plan=). Hormozi: la mejor venta es resolver el siguiente problema en el momento en que el cliente lo ve [$100M Money Models — Classic Upsell, p. 81] y abonar lo que ya pagó a algo mayor [$100M Money Models — Rollover Upsell, p. 104]. El precio de cada mejora lo calcula y verifica el Apps Script con la compra que trae ?cs=. -->
 <section class="card oferta" id="oferta" aria-labelledby="ofertaTitulo" hidden></section>
 
 <p>¿Tienes una pregunta? Llama a la oficina al <a href="tel:+15103409093">+1 (510) 340-9093</a> o escribe por WhatsApp al <a href="https://wa.me/15109098823" rel="noopener noreferrer" target="_blank">+1 (510) 909-8823</a>.</p>
@@ -103,35 +105,60 @@ var c=get();if(c==='si')loadPixel();else if(!c)document.getElementById('ck').hid
   }
   // NOTA FRANK: textos de la oferta por plan comprado. Pendiente de aprobar: el plazo de 30 días para pasarse de plan con abono.
   var GAR='<p class="muted">Tu borrador en 2 semanas desde que nos das tus papeles completos, con la Triple Garantía Familia en Orden.</p>';
-  var DEED='<p class="muted">¿Tu casa todavía no está en el trust? <a href="STRIPE_LINK_DEED_TRANSFER" data-up="deed_transfer">Agrega el Deed Transfer</a>: $1,000 por propiedad.</p>';
-  function vip(pagado,dif,link){return '<p class="etq">Antes de empezar</p><h2 id="ofertaTitulo">¿Prefieres no hacerlo por tu cuenta?</h2>'+
+  var DEED='<p class="muted">¿Tu casa todavía no está en el trust? <a href="#oferta" data-up="deed_transfer">Agrega el Deed Transfer</a>: $1,000 por propiedad.</p>';
+  function vip(pagado,dif){return '<p class="etq">Antes de empezar</p><h2 id="ofertaTitulo">¿Prefieres no hacerlo por tu cuenta?</h2>'+
     '<p>Con el Plan Básico llenas tú todo en Trust &amp; Will. Si te preocupa trabarte en las preguntas de tus bienes o de tus herederos, podemos hacerlo contigo.</p>'+
     '<p>En el Plan VIP nuestro equipo te pide los datos, prepara tu borrador y lo revisa antes de que firmes.</p>'+GAR+
     '<p class="precio">Tus <strong>'+pagado+'</strong> cuentan completos. Pagas solo la diferencia: <strong>'+dif+'</strong>.</p>'+
-    '<div class="btns"><a class="btn" href="'+link+'" data-up="mejora_vip">SÍ, QUIERO EL PLAN VIP POR '+dif+'</a></div>'+
+    '<div class="btns"><a class="btn" href="#oferta" data-up="mejora_vip">SÍ, QUIERO EL PLAN VIP POR '+dif+'</a></div>'+
     '<p class="muted">Puedes cambiarte en los próximos 30 días, mientras no hayas empezado a llenar tus datos. Si prefieres seguir por tu cuenta, no tienes que hacer nada.</p>';}
   var OFERTAS={
-    basico_individual:vip("$399","$1,101","STRIPE_LINK_MEJORA_BASICO_VIP"),
-    basico_pareja:vip("$499","$1,001","STRIPE_LINK_MEJORA_PAREJA_VIP"),
+    basico_individual:vip("$399","$1,101"),
+    basico_pareja:vip("$499","$1,001"),
     vip:'<p class="etq">Solo 4 familias al mes</p><h2 id="ofertaTitulo">¿Quieres que Esmeralda revise tu caso contigo?</h2>'+
       '<p>Tu Plan VIP ya está en marcha. Con el Plan Éxito tienes además tres reuniones privadas con Esmeralda, tu carpeta impresa y el Deed Transfer de tu casa principal incluido, que por separado cuesta $1,000.</p>'+
       '<p class="precio">Tus <strong>$1,500</strong> cuentan completos. Pagas solo la diferencia: <strong>$3,500</strong>.</p>'+
-      '<div class="btns"><a class="btn" href="STRIPE_LINK_MEJORA_VIP_EXITO" data-up="mejora_exito">SÍ, QUIERO EL PLAN ÉXITO POR $3,500</a></div>'+
+      '<div class="btns"><a class="btn" href="#oferta" data-up="mejora_exito">SÍ, QUIERO EL PLAN ÉXITO POR $3,500</a></div>'+
       '<p class="muted">Esmeralda atiende solo 4 familias al mes. Puedes cambiarte en los próximos 30 días. Si te quedas con el VIP, no tienes que hacer nada.</p>'+DEED,
     exito:'<p class="etq">Una pregunta más</p><h2 id="ofertaTitulo">¿Tienes otra casa, un terreno o un local?</h2>'+
       '<p>Tu casa principal ya está incluida en tu Plan Éxito. Si tienes otra propiedad, también tiene que pasar a tu trust. Si no, tu familia podría tener que ir a la corte por ella.</p>'+
       '<p class="precio">Cada propiedad extra cuesta <strong>$1,000</strong>. Eliges cuántas al pagar.</p>'+
-      '<div class="btns"><a class="btn" href="STRIPE_LINK_DEED_TRANSFER" data-up="deed_transfer">AGREGAR OTRA PROPIEDAD</a></div>'+
+      '<div class="btns"><a class="btn" href="#oferta" data-up="deed_transfer">AGREGAR OTRA PROPIEDAD</a></div>'+
       '<p class="muted">Si ya la agregaste al pagar o no tienes otra propiedad, no tienes que hacer nada.</p>',
     sesion_250:'<p class="etq">Tus $250 cuentan</p><h2 id="ofertaTitulo">Si después de tu sesión quieres empezar, tu pago no se pierde</h2>'+
       '<p>Si en los próximos 30 días eliges el Plan VIP o el Plan Éxito, te abonamos los $250 que acabas de pagar.</p>'+
-      '<div class="btns"><a class="btn" href="STRIPE_LINK_VIP_CON_SESION" data-up="vip_abono">PLAN VIP POR $1,250</a><a class="btn sec" href="STRIPE_LINK_EXITO_CON_SESION" data-up="exito_abono">PLAN ÉXITO POR $4,750</a></div>'+
+      '<div class="btns"><a class="btn" href="#oferta" data-up="vip_abono">PLAN VIP POR $1,250</a><a class="btn sec" href="#oferta" data-up="exito_abono">PLAN ÉXITO POR $4,750</a></div>'+
       '<p class="muted">No hace falta decidir hoy. Puedes volver a esta página o pedírselo al equipo después de tu sesión.</p>'
   };
-  OFERTAS.exito_pago1=OFERTAS.exito;
+  OFERTAS.exito_pago1=OFERTAS.exito_abono=OFERTAS.mejora_exito=OFERTAS.exito;
+  OFERTAS.vip_abono=OFERTAS.mejora_vip=OFERTAS.vip;
   if(OFERTAS[plan]){
     var of=document.getElementById("oferta");of.innerHTML=OFERTAS[plan];of.hidden=false;
-    of.addEventListener("click",function(e){var a=e.target.closest("a[data-up]");if(a&&window.track)window.track("InitiateCheckout",{content_name:a.getAttribute("data-up"),currency:"USD"})});
+    of.addEventListener("click",function(e){
+      var a=e.target.closest("a[data-up]");if(!a)return;
+      e.preventDefault();
+      var prod=a.getAttribute("data-up").toUpperCase();
+      if(window.track)window.track("InitiateCheckout",{content_name:prod,currency:"USD"});
+      pagar(prod,a);
+    });
+  }
+  // NOTA FRANK: abre el pago de Stripe. El Apps Script comprueba con ?cs= que esta compra existe y calcula el abono.
+  var ENDPOINT=((document.querySelector('meta[name="exito-form-endpoint"]')||{}).content||"").trim();
+  var CS=q.get("cs")||"";
+  var ERRORES={SIN_COMPRA:1,NO_APLICA:1,VENCIDO:1,YA_USADO:1};
+  function aviso(t){var d=document.getElementById("ofertaAviso");if(!d){d=document.createElement("p");d.id="ofertaAviso";d.setAttribute("role","alert");d.style.cssText="background:#fff4d6;border-radius:9px;padding:12px 14px";document.getElementById("oferta").appendChild(d)}d.textContent=t}
+  function pagar(prod,a){
+    if(!/^https:\/\//.test(ENDPOINT)){aviso("El pago en línea todavía no está activo. Llama al +1 (510) 340-9093 y lo hacemos contigo.");return}
+    var label=a.textContent;a.textContent="ABRIENDO EL PAGO SEGURO…";a.style.pointerEvents="none";
+    function volver(){a.textContent=label;a.style.pointerEvents=""}
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"CHECKOUT",producto:prod,propiedades:1,cs:CS})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(j&&j.ok&&/^https:\/\/checkout\.stripe\.com\//.test(j.url)){setTimeout(volver,4000);location.href=j.url;return}
+        volver();
+        aviso(j&&ERRORES[j.error]?"Este cambio de plan no aplica a tu compra, ya pasaron los 30 días o ya lo usaste. Llama al +1 (510) 340-9093 y lo revisamos contigo.":"No pudimos abrir la página de pago. Intenta otra vez o llama al +1 (510) 340-9093.");
+      })
+      .catch(function(){volver();aviso("No pudimos abrir la página de pago. Intenta otra vez o llama al +1 (510) 340-9093.")});
   }
   function enviar(){
     if(!plan||!v||!window.track||!window.fbq)return;
