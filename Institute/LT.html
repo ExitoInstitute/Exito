@@ -93,7 +93,7 @@
    "name": "¿Cuál es la diferencia entre los tres planes y cuánto cuestan?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Los tres planes del Plan Familia en Orden incluyen los mismos cinco documentos y el acceso a Trust & Will. Cambia cuánto te acompañamos. Plan Éxito (Con Esmeralda) — $5,000 Preparación y revisión administrativa de tus documentos por el equipo. Tres sesiones privadas con Esmeralda de hasta 60 minutos cada una. Deed Transfer de tu casa principal incluido (valor $1,000). Seguimiento, ayuda para la firma según ubicación y modalidad, y carpeta impresa enviada. Bonos y Triple Garantía Familia en Orden. Puedes pagar $5,000 de una vez en línea o en dos pagos de $2,500 (llama a la oficina). Esmeralda atiende 1 familia por semana en este plan. Plan VIP (Te ayudamos) — $1,500 El equipo te entrevista, introduce tus datos en Trust & Will y revisa contigo el borrador. Hasta una sesión de cambios, según las condiciones del plan. Bonos y Triple Garantía Familia en Orden. No incluye reuniones privadas con Esmeralda. Tú contratas notario y testigos (en California te ayudamos a localizar opciones). Plan Básico (Por tu cuenta) — $399 individual o $499 pareja Completas tus datos en Trust & Will por tu cuenta. No incluye reuniones, revisión, seguimiento, bonos ni garantía del equipo. Importante: notario, testigos, registro, cargos del condado y el Deed Transfer (salvo la casa principal en Éxito) se pagan aparte."
+    "text": "Los tres planes del Plan Familia en Orden incluyen los mismos cinco documentos y el acceso a Trust & Will. Cambia cuánto te acompañamos. Plan Éxito (Con Esmeralda) — $5,000 Preparación y revisión administrativa de tus documentos por el equipo. Tres sesiones privadas con Esmeralda de hasta 60 minutos cada una. Deed Transfer de tu casa principal incluido (valor $1,000). Seguimiento, ayuda para la firma según ubicación y modalidad, y carpeta impresa enviada. Bonos y Triple Garantía Familia en Orden. Puedes pagar $5,000 de una vez en línea o en dos pagos de $2,500: el primero al empezar y el segundo 30 días después. Esmeralda atiende 1 familia por semana en este plan. Plan VIP (Te ayudamos) — $1,500 El equipo te entrevista, introduce tus datos en Trust & Will y revisa contigo el borrador. Hasta una sesión de cambios, según las condiciones del plan. Bonos y Triple Garantía Familia en Orden. No incluye reuniones privadas con Esmeralda. Tú contratas notario y testigos (en California te ayudamos a localizar opciones). Plan Básico (Por tu cuenta) — $399 individual o $499 pareja Completas tus datos en Trust & Will por tu cuenta. No incluye reuniones, revisión, seguimiento, bonos ni garantía del equipo. Importante: notario, testigos, registro, cargos del condado y el Deed Transfer (salvo la casa principal en Éxito) se pagan aparte."
    }
   },
   {
@@ -197,7 +197,7 @@
    "name": "¿Qué opciones de pago existen y qué sucede si ya pagué una sesión con Esmeralda?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Las opciones de pago son: Plan Éxito: $5,000 en un pago en línea, o dos pagos de $2,500 (coordínalo con la oficina). Plan VIP: $1,500, pago único. Plan Básico: $399 individual o $499 pareja, pago único. Deed Transfer: $1,000 por propiedad; lo agregas al pagar. Sesión privada con Esmeralda: $250 por 45 minutos. Pagas en línea con Stripe, una plataforma de pago segura. Si pagaste la sesión de $250 y en 30 días compras el Plan VIP o el Plan Éxito, te abonamos los $250. La llamada inicial con el equipo es gratuita y no te obliga a contratar. Notario, testigos, registro de escrituras y cargos del condado se pagan aparte."
+    "text": "Las opciones de pago son: Plan Éxito: $5,000 en un pago en línea, o dos pagos de $2,500 (el primero en línea y el segundo 30 días después). Plan VIP: $1,500, pago único. Plan Básico: $399 individual o $499 pareja, pago único. Deed Transfer: $1,000 por propiedad; lo agregas al pagar. Sesión privada con Esmeralda: $250 por 45 minutos. Pagas en línea con Stripe, una plataforma de pago segura. Si pagaste la sesión de $250 y en 30 días compras el Plan VIP o el Plan Éxito, te abonamos los $250. La llamada inicial con el equipo es gratuita y no te obliga a contratar. Notario, testigos, registro de escrituras y cargos del condado se pagan aparte."
    }
   }
  ]
@@ -5226,7 +5226,7 @@ html.ei-session-view #navToggle{display:none!important}
 
 </style>
 
-<meta content="" name="exito-form-endpoint"/><style id="commercial-overrides-v63">
+<!-- NOTA FRANK: pega aquí, dentro de content="", la URL de la aplicación web de Apps Script (termina en /exec). Vacío = los formularios muestran el teléfono. Guía: Apps Script/INSTRUCCIONES.md --><meta content="" name="exito-form-endpoint"/><style id="commercial-overrides-v63">
 /* ÉXITO INSTITUTE · REVISIÓN COMERCIAL V63. 
    Conserva el sistema visual de la versión 62; optimiza lectura y conversión. */
 :root{--max:1180px;--radius:18px;--space:clamp(44px,5.4vw,75px)}
@@ -5992,7 +5992,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="plan-topline">Seguimiento integral y sesiones privadas</p>
 <h3 class="plan-name" id="exito-title">Plan Éxito <small>Con Esmeralda</small></h3>
 <p class="plan-price">$5,000</p>
-<p class="plan-terms">Pago único · ¿Prefieres dos pagos de $2,500? Llámanos.</p>
+<!-- NOTA FRANK: dos pagos de $2,500: el primero en línea y el segundo 30 días después (plazo pendiente de aprobar). El equipo manda el enlace del segundo pago. --><p class="plan-terms">Pago único · o <a class="text-link" data-buy="EXITO_PAGO1" href="STRIPE_LINK_EXITO_PAGO1">dos pagos de $2,500 →</a></p>
 <!-- NOTA FRANK #6: escasez real: Esmeralda atiende 1 familia por semana en el Plan Éxito · Hormozi: la escasez honesta es la más ética: define tu capacidad y anúnciala [$100M Offers — Enhancing the Offer: Scarcity, p. 106] -->
 <p class="ff-scarcity">Esmeralda atiende 1 familia por semana en este plan: solo 4 familias al mes.</p>
 <p class="pitch">Para que Esmeralda te acompañe de principio a fin, con el Deed Transfer de tu casa principal incluido.</p>
@@ -6010,7 +6010,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div class="plan-bottom">
 <a class="btn btn-light" data-buy="EXITO" href="STRIPE_LINK_EXITO">ELEGIR PLAN ÉXITO · $5,000</a>
 </div><details aria-label="Detalles del Plan Éxito" class="plan-full-details"><summary>VER TODO LO QUE INCLUYE</summary>
-<div class="details-body"><p class="exito-installments">Puedes pagar $5,000 de una vez aquí o en dos pagos de $2,500 (llama a la oficina para el plan de dos pagos).</p>
+<div class="details-body"><p class="exito-installments">Puedes pagar $5,000 de una vez o en dos pagos de $2,500: <a class="text-link" data-buy="EXITO_PAGO1" href="STRIPE_LINK_EXITO_PAGO1">paga el primero aquí</a> y el segundo 30 días después.</p>
 <ul style="margin:0;padding-left:19px">
 <li>Living Trust Package de cinco documentos.</li>
 <li>Tres reuniones privadas con Esmeralda, de hasta una hora cada una.</li>
@@ -6374,7 +6374,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <li>Seguimiento, ayuda para la firma según ubicación y modalidad, y carpeta impresa enviada.</li>
 <li>Bonos y Triple Garantía Familia en Orden.</li>
 </ul>
-<p>Puedes pagar $5,000 de una vez en línea o en dos pagos de $2,500 (llama a la oficina). Esmeralda atiende 1 familia por semana en este plan.</p>
+<p>Puedes pagar $5,000 de una vez en línea o en dos pagos de $2,500: el primero al empezar y el segundo 30 días después. Esmeralda atiende 1 familia por semana en este plan.</p>
 <p><strong>Plan VIP (Te ayudamos) — $1,500</strong></p>
 <ul class="faq-list">
 <li>El equipo te entrevista, introduce tus datos en Trust &amp; Will y revisa contigo el borrador.</li>
@@ -6468,7 +6468,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div class="details-body">
 <p>Las opciones de pago son:</p>
 <ul class="faq-list">
-<li><strong>Plan Éxito:</strong> $5,000 en un pago en línea, o dos pagos de $2,500 (coordínalo con la oficina).</li>
+<li><strong>Plan Éxito:</strong> $5,000 en un pago en línea, o dos pagos de $2,500 (el primero en línea y el segundo 30 días después).</li>
 <li><strong>Plan VIP:</strong> $1,500, pago único.</li>
 <li><strong>Plan Básico:</strong> $399 individual o $499 pareja, pago único.</li>
 <li><strong>Deed Transfer:</strong> $1,000 por propiedad; lo agregas al pagar.</li>
@@ -6495,6 +6495,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="form-sub">La llamada de orientación es gratis y no te obliga a contratar.</p>
 <noscript><div class="noscript">Si el botón no funciona, también puedes llamar al <a href="tel:+15103409093">+1 (510) 340-9093</a>.</div></noscript>
 <form id="callForm">
+<div aria-hidden="true" style="position:absolute;left:-9999px"><label>No llenar<input autocomplete="off" name="_gotcha" tabindex="-1"/></label></div>
 <div class="form-grid">
 <div class="field"><label for="callFirst">Nombre *</label><input autocomplete="given-name" id="callFirst" maxlength="80" name="nombre" placeholder="Tu nombre" required=""/></div>
 <div class="field"><label for="callLast">Apellido *</label><input autocomplete="family-name" id="callLast" maxlength="90" name="apellido" placeholder="Tu apellido" required=""/></div>
@@ -6653,6 +6654,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 <noscript><div class="noscript">Si no puedes usar el formulario, llama al <a href="tel:+15103409093">+1 (510) 340-9093</a> para pedir tu llamada previa.</div></noscript>
 <form id="sessionPrequalForm">
+<div aria-hidden="true" style="position:absolute;left:-9999px"><label>No llenar<input autocomplete="off" name="_gotcha" tabindex="-1"/></label></div>
 <div class="form-grid">
 <div class="field"><label for="prequalFirst">Nombre *</label><input autocomplete="given-name" id="prequalFirst" maxlength="80" name="nombre" placeholder="Tu nombre" required=""/></div>
 <div class="field"><label for="prequalLast">Apellido *</label><input autocomplete="family-name" id="prequalLast" maxlength="90" name="apellido" placeholder="Tu apellido" required=""/></div>
@@ -6760,7 +6762,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   }
   function initPricing(){
     // NOTA FRANK #18: cada botón de compra es un enlace de pago de Stripe. Aquí solo se mide InitiateCheckout (con valor y USD).
-    const extras={DEED_TRANSFER:1000,SESION_250:250};
+    const extras={DEED_TRANSFER:1000,SESION_250:250,EXITO_PAGO1:2500};
     document.querySelectorAll("[data-buy]").forEach(button=>{
       button.addEventListener("click",()=>{
         const id=button.dataset.buy;
@@ -6821,12 +6823,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   function formPayload(form,kind){
     const fd=new FormData(form);
     const info={
-      tipo:kind,nombre:String(fd.get("nombre")||"").trim(),
+      tipo:kind==="plan"?"COMPRA":"LLAMADA",id_envio:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)),consentimiento_llamada:"SI",nombre:String(fd.get("nombre")||"").trim(),
       apellido:String(fd.get("apellido")||"").trim(),
       email:String(fd.get("email")||"").trim(),
       telefono:String(fd.get("telefono")||"").trim(),
       consentimiento:true,
-      origen:"Éxito Institute Living Trust Package — Solicitud web",
+      origen:kind==="sesion"?"Web LT · Llamada previa para sesión con Esmeralda":"Web LT · Llamada gratuita",
+      _gotcha:String(fd.get("_gotcha")||""),
     };
     if(kind==="plan"){
       info.plan_id=current;
@@ -6863,11 +6866,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       if(submit){submit.disabled=true;submit.textContent="ENVIANDO SOLICITUD…";}
       form.setAttribute("aria-busy","true");
       const response=await fetch(endpoint,{
-        method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+        method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"}, // NOTA FRANK: text/plain para que Apps Script lo acepte (no admite JSON con CORS)
         body:JSON.stringify(formPayload(form,kind)),mode:"cors",credentials:"omit"
       });
       const result=await response.json().catch(()=>null);
-      if(!response.ok || !result || (result.received!==true && result.success!==true)){
+      if(!response.ok || !result || result.ok!==true){
         throw new Error("No se recibió una confirmación válida del servicio.");
       }
       status(form,"Hemos recibido tu solicitud. Nuestro equipo se pondrá en contacto contigo para explicarte los siguientes pasos.","success");

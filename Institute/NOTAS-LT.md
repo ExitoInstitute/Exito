@@ -207,3 +207,14 @@ Recuerda: Hormozi avisa que en servicios con mucho costo de trabajo conviene una
 - Cambiar `DOMINIO` por el dominio real en esta página (canonical, Open Graph, JSON-LD) y en `robots.txt` y `sitemap.xml`. Es un buscar y reemplazar de `https://DOMINIO`.
 - La imagen para compartir en redes (og:image) hoy es el logo. Lo ideal es una imagen de 1200 x 630 px; cuando exista, se cambia en la etiqueta og:image y twitter:image.
 - Cuando el sitio esté publicado: dar de alta el dominio en Google Search Console y enviar el `sitemap.xml`.
+
+## Página de gracias: oferta justo después de pagar (PENDIENTE DE APROBACIÓN)
+- Antes: solo decía gracias y los siguientes pasos.
+- Ahora: según lo que compró, la persona ve una sola oferta:
+  - **Básico:** pasar al VIP pagando la diferencia ($1,101, o $1,001 en pareja).
+  - **VIP:** pasar al Éxito pagando la diferencia ($3,500).
+  - **Éxito:** agregar otra propiedad con Deed Transfer ($1,000 cada una).
+  - **Sesión de $250:** VIP por $1,250 o Éxito por $4,750, con su pago abonado.
+- Por qué: quien acaba de comprar es quien más fácil vuelve a comprar, y conviene ofrecerle la solución al siguiente problema en ese momento [$100M Money Models — Classic Upsell, p. 81]. Abonar lo ya pagado a algo mayor hace que más gente acepte [$100M Money Models — Rollover Upsell, p. 104]. No es descuento: es lo mismo que ya ofrecemos con la sesión de $250.
+- **Decidir:** el plazo de 30 días para cambiarse de plan con abono. En el Básico, solo mientras no haya empezado a llenar sus datos.
+- Control: si alguien paga una mejora sin compra anterior con ese correo, la hoja de Sheets lo marca "REVISAR" y el correo de aviso lo dice.

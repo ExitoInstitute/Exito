@@ -19,6 +19,11 @@ ol{margin:0;padding-left:24px}li{margin:10px 0}
 .btn{display:inline-flex;min-height:56px;align-items:center;padding:14px 22px;border-radius:9px;background:var(--olive);color:#10140b;font-weight:800;text-decoration:none}
 .muted{color:var(--muted);font-size:.95rem}
 a{color:inherit}
+.oferta{border:2px solid var(--olive);background:#fff}
+.oferta .etq{display:inline-block;background:var(--dark);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin:0 0 12px}
+.oferta .precio{font-size:1.15rem}
+.oferta .btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.btn.sec{background:#fff;border:2px solid var(--dark);color:var(--dark)}
 footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;font-size:.92rem;color:var(--muted)}
 footer a,footer button{margin-right:14px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
@@ -38,6 +43,9 @@ footer a,footer button{margin-right:14px}
 <li>Cuando tengamos tus papeles completos, tu borrador estará listo en <strong>2 semanas</strong> (planes VIP y Éxito).</li>
 </ol>
 </section>
+
+<!-- NOTA FRANK: oferta justo después de pagar. Cambia según lo que la persona compró (?plan=). Hormozi: la mejor venta es resolver el siguiente problema en el momento en que el cliente lo ve [$100M Money Models — Classic Upsell, p. 81] y abonar lo que ya pagó a algo mayor [$100M Money Models — Rollover Upsell, p. 104]. Los enlaces STRIPE_LINK_* se crean según la guía STRIPE.md. -->
+<section class="card oferta" id="oferta" aria-labelledby="ofertaTitulo" hidden></section>
 
 <p>¿Tienes una pregunta? Llama a la oficina al <a href="tel:+15103409093">+1 (510) 340-9093</a> o escribe por WhatsApp al <a href="https://wa.me/15109098823" rel="noopener noreferrer" target="_blank">+1 (510) 909-8823</a>.</p>
 <p><a class="btn" href="LT.html">VOLVER A LA PÁGINA PRINCIPAL</a></p>
@@ -76,7 +84,7 @@ var c=get();if(c==='si')loadPixel();else if(!c)document.getElementById('ck').hid
 <script>
 // NOTA FRANK: lee ?plan= y ?v= de la URL, muestra el plan y envía Purchase una sola vez por compra.
 (function(){
-  var NOMBRES={basico_individual:"Plan Básico individual",basico_pareja:"Plan Básico pareja",vip:"Plan VIP",exito:"Plan Éxito",sesion_250:"Sesión privada con Esmeralda",deed_transfer:"Deed Transfer"};
+  var NOMBRES={basico_individual:"Plan Básico individual",basico_pareja:"Plan Básico pareja",vip:"Plan VIP",exito:"Plan Éxito",sesion_250:"Sesión privada con Esmeralda",deed_transfer:"Deed Transfer",mejora_vip:"Cambio al Plan VIP",mejora_exito:"Cambio al Plan Éxito",vip_abono:"Plan VIP (con abono de tu sesión)",exito_abono:"Plan Éxito (con abono de tu sesión)",exito_pago1:"Plan Éxito, primer pago de 2",exito_pago2:"Plan Éxito, segundo pago de 2"};
   var q=new URLSearchParams(location.search);
   var plan=(q.get("plan")||"").toLowerCase();
   var v=Number(q.get("v"));
@@ -86,10 +94,44 @@ var c=get();if(c==='si')loadPixel();else if(!c)document.getElementById('ck').hid
     document.getElementById("resumen").textContent="Compraste: "+NOMBRES[plan]+". Tu pago se procesó con Stripe y te llegará un recibo a tu correo.";
     var pasos=document.getElementById("listaPasos");
     if(plan==="sesion_250"||plan==="deed_transfer"){
-      pasos.innerHTML='<li>Revisa tu correo: te llega el recibo de Stripe.</li><li>Nuestro equipo te llama para '+(plan==="sesion_250"?'agendar tu sesión de 45 minutos por Zoom con Esmeralda.':'pedirte los datos de tu propiedad.')+'</li>'+(plan==="sesion_250"?'<li>Si en 30 días compras el Plan VIP o el Plan Éxito, te abonamos los $250.</li>':'');
+      pasos.innerHTML='<li>Revisa tu correo: te llega el recibo de Stripe.</li><li>Nuestro equipo te llama para '+(plan==="sesion_250"?'agendar tu sesión de 45 minutos por Zoom con Esmeralda.':'pedirte los datos de tu propiedad.')+'</li>';
+    }else if(/^(mejora_|vip_abono|exito_abono)/.test(plan)){
+      pasos.innerHTML='<li>Revisa tu correo: te llega el recibo de Stripe.</li><li>Nuestro equipo te llama para pedirte tus papeles.</li><li>Cuando tengamos tus papeles completos, tu borrador estará listo en <strong>2 semanas</strong>.</li>';
     }else if(plan.indexOf("basico")===0){
       pasos.innerHTML='<li>Revisa tu correo: te llega el recibo de Stripe.</li><li>Te enviamos tu acceso a Trust &amp; Will para que completes tus datos a tu ritmo.</li>';
     }
+  }
+  // NOTA FRANK: textos de la oferta por plan comprado. Pendiente de aprobar: el plazo de 30 días para pasarse de plan con abono.
+  var GAR='<p class="muted">Tu borrador en 2 semanas desde que nos das tus papeles completos, con la Triple Garantía Familia en Orden.</p>';
+  var DEED='<p class="muted">¿Tu casa todavía no está en el trust? <a href="STRIPE_LINK_DEED_TRANSFER" data-up="deed_transfer">Agrega el Deed Transfer</a>: $1,000 por propiedad.</p>';
+  function vip(pagado,dif,link){return '<p class="etq">Antes de empezar</p><h2 id="ofertaTitulo">¿Prefieres no hacerlo por tu cuenta?</h2>'+
+    '<p>Con el Plan Básico llenas tú todo en Trust &amp; Will. Si te preocupa trabarte en las preguntas de tus bienes o de tus herederos, podemos hacerlo contigo.</p>'+
+    '<p>En el Plan VIP nuestro equipo te pide los datos, prepara tu borrador y lo revisa antes de que firmes.</p>'+GAR+
+    '<p class="precio">Tus <strong>'+pagado+'</strong> cuentan completos. Pagas solo la diferencia: <strong>'+dif+'</strong>.</p>'+
+    '<div class="btns"><a class="btn" href="'+link+'" data-up="mejora_vip">SÍ, QUIERO EL PLAN VIP POR '+dif+'</a></div>'+
+    '<p class="muted">Puedes cambiarte en los próximos 30 días, mientras no hayas empezado a llenar tus datos. Si prefieres seguir por tu cuenta, no tienes que hacer nada.</p>';}
+  var OFERTAS={
+    basico_individual:vip("$399","$1,101","STRIPE_LINK_MEJORA_BASICO_VIP"),
+    basico_pareja:vip("$499","$1,001","STRIPE_LINK_MEJORA_PAREJA_VIP"),
+    vip:'<p class="etq">Solo 4 familias al mes</p><h2 id="ofertaTitulo">¿Quieres que Esmeralda revise tu caso contigo?</h2>'+
+      '<p>Tu Plan VIP ya está en marcha. Con el Plan Éxito tienes además tres reuniones privadas con Esmeralda, tu carpeta impresa y el Deed Transfer de tu casa principal incluido, que por separado cuesta $1,000.</p>'+
+      '<p class="precio">Tus <strong>$1,500</strong> cuentan completos. Pagas solo la diferencia: <strong>$3,500</strong>.</p>'+
+      '<div class="btns"><a class="btn" href="STRIPE_LINK_MEJORA_VIP_EXITO" data-up="mejora_exito">SÍ, QUIERO EL PLAN ÉXITO POR $3,500</a></div>'+
+      '<p class="muted">Esmeralda atiende solo 4 familias al mes. Puedes cambiarte en los próximos 30 días. Si te quedas con el VIP, no tienes que hacer nada.</p>'+DEED,
+    exito:'<p class="etq">Una pregunta más</p><h2 id="ofertaTitulo">¿Tienes otra casa, un terreno o un local?</h2>'+
+      '<p>Tu casa principal ya está incluida en tu Plan Éxito. Si tienes otra propiedad, también tiene que pasar a tu trust. Si no, tu familia podría tener que ir a la corte por ella.</p>'+
+      '<p class="precio">Cada propiedad extra cuesta <strong>$1,000</strong>. Eliges cuántas al pagar.</p>'+
+      '<div class="btns"><a class="btn" href="STRIPE_LINK_DEED_TRANSFER" data-up="deed_transfer">AGREGAR OTRA PROPIEDAD</a></div>'+
+      '<p class="muted">Si ya la agregaste al pagar o no tienes otra propiedad, no tienes que hacer nada.</p>',
+    sesion_250:'<p class="etq">Tus $250 cuentan</p><h2 id="ofertaTitulo">Si después de tu sesión quieres empezar, tu pago no se pierde</h2>'+
+      '<p>Si en los próximos 30 días eliges el Plan VIP o el Plan Éxito, te abonamos los $250 que acabas de pagar.</p>'+
+      '<div class="btns"><a class="btn" href="STRIPE_LINK_VIP_CON_SESION" data-up="vip_abono">PLAN VIP POR $1,250</a><a class="btn sec" href="STRIPE_LINK_EXITO_CON_SESION" data-up="exito_abono">PLAN ÉXITO POR $4,750</a></div>'+
+      '<p class="muted">No hace falta decidir hoy. Puedes volver a esta página o pedírselo al equipo después de tu sesión.</p>'
+  };
+  OFERTAS.exito_pago1=OFERTAS.exito;
+  if(OFERTAS[plan]){
+    var of=document.getElementById("oferta");of.innerHTML=OFERTAS[plan];of.hidden=false;
+    of.addEventListener("click",function(e){var a=e.target.closest("a[data-up]");if(a&&window.track)window.track("InitiateCheckout",{content_name:a.getAttribute("data-up"),currency:"USD"})});
   }
   function enviar(){
     if(!plan||!v||!window.track||!window.fbq)return;
