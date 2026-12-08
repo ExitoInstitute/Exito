@@ -359,6 +359,62 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
 .service-row p{font-size:17px;max-width:420px}
 @media(max-width:600px){.hero .lead,.hero .lead-small{font-size:17px}.portal-description{font-size:16px}.btn{font-size:14px}}
 /* NOTA FRANK #15: estilos del selector "¿Qué necesitas hoy?" */.need-picker{margin:0 0 30px;max-width:620px}.need-title{margin:0 0 12px;font-size:1.25rem;font-weight:700;color:var(--forest)}.need-options{display:grid;gap:12px}.need-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:16px 22px;border:2px solid var(--forest);border-radius:14px;background:var(--paper);color:var(--forest);font-size:1.15rem;font-weight:700;line-height:1.3;text-decoration:none;transition:background .2s,color .2s}.need-btn:hover{background:var(--forest);color:var(--paper)}.need-btn span{font-size:1.4rem}</style>
+<style>/* NOTA FRANK: Mapa Éxito, a quién acompañamos, familia y mentores */
+.mapa{display:flex;flex-direction:column;align-self:center;padding:84px clamp(20px,3vw,40px) 28px}
+.mapa-svg{position:relative;z-index:2;display:block;width:100%;max-width:560px;height:auto;margin:auto;overflow:visible}
+.mt-n{font-size:13.5px}.mt-h{font-size:12px}.mt-s{font-size:8px}
+.mapa-n{transition:opacity .3s ease}
+.mapa[data-ruta] .mapa-n{opacity:.3}
+.mapa[data-ruta="1"] .mapa-n[data-r="1"],.mapa[data-ruta="2"] .mapa-n[data-r="2"],.mapa[data-ruta="3"] .mapa-n[data-r="3"]{opacity:1}
+.mapa[data-ruta="1"] .mapa-n[data-r="1"] circle,.mapa[data-ruta="2"] .mapa-n[data-r="2"] circle{stroke:#e6f0c4;stroke-width:3}
+.mapa-camino{stroke-dasharray:1;stroke-dashoffset:0}
+.mapa.pre .mapa-camino{stroke-dashoffset:1}
+.mapa.go .mapa-camino{transition:stroke-dashoffset 2.2s ease;stroke-dashoffset:0}
+.mapa-rutas{position:relative;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid rgba(243,245,226,.16);padding-top:18px}
+.mapa-ruta{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#fffdf4;padding:10px 12px;border:1px solid rgba(218,227,188,.22);border-radius:10px;transition:background .2s,border-color .2s}
+.mapa-ruta span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c8d79e}
+.mapa-ruta strong{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.mapa-ruta small{font-size:12px;color:#d9e1cc}
+.mapa-ruta:hover,.mapa-ruta:focus-visible{background:rgba(234,247,204,.08);border-color:#d8ed9a}
+.vision-content{grid-template-areas:"eye right" "who right";grid-template-rows:auto 1fr;row-gap:22px}
+.vision-content>.eyebrow{grid-area:eye}.vision-content>.vision-right{grid-area:right}.vision-content>.quienes{grid-area:who;align-self:start}
+.quienes-title{margin:6px 0 16px;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#59662d}
+.quienes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quien{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid #d6d9cb;border-radius:14px;padding:20px 18px 22px}
+.quien-ico{width:54px;height:47px;margin-bottom:6px}
+.quien strong{font-family:Georgia,serif;font-weight:400;font-size:21px;letter-spacing:-.02em;color:var(--forest);line-height:1.15}
+.quien span{font-size:14px;line-height:1.5;color:#50594d}
+.quienes-cierre{margin:16px 0 0;font-family:Georgia,serif;font-size:18px;color:var(--forest)}
+.familia{margin-top:clamp(70px,8vw,120px);padding-top:clamp(50px,6vw,80px);border-top:1px solid #d6d9cb}
+.familia-head{max-width:720px;margin:0 auto 34px;text-align:center}
+.familia-head .eyebrow{justify-content:center;color:var(--strong);margin-bottom:16px}
+.familia-head h3{font-size:clamp(34px,4vw,54px);font-weight:400;letter-spacing:-.04em;line-height:1.08;margin:0 0 14px;color:var(--forest)}
+.familia-head p{font-size:16px;line-height:1.75;color:#50594d;margin:0}
+.familia-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.persona{flex:0 1 calc((100% - 32px)/3);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#f4f2ed;border:1px solid #d6d9cb;border-radius:16px;padding:26px 20px}
+.persona-ini{width:58px;height:58px;border-radius:50%;background:var(--forest);color:#fffdf9;display:grid;place-items:center;font:400 20px Georgia,serif;margin-bottom:8px}
+.persona strong{font-size:17px;color:var(--forest)}
+.persona span{font-size:14px;line-height:1.5;color:#50594d}
+.persona .persona-ini{color:#fffdf9;font-size:20px;line-height:1}
+.persona.persona-ee{background:var(--forest);border-color:var(--forest)}
+.persona.persona-ee strong{color:#fffdf9}.persona.persona-ee span{color:#d9e1cc}.persona.persona-ee .persona-ini{background:#b8c48a;color:var(--forest)}
+.mentores{margin:46px auto 0;max-width:820px;text-align:center}
+.mentores p{font-size:16px;line-height:1.7;color:#50594d;margin:0 0 16px}
+.mentores-lista{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mentores-lista li{border:1px solid #becaa4;background:#edf2e2;color:#2f3d22;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px}
+@media (max-width:980px){
+ .vision-content{grid-template-areas:"eye" "right" "who";grid-template-rows:auto}
+ .persona{flex-basis:calc((100% - 16px)/2)}
+}
+@media (max-width:640px){
+ .mapa{padding:70px 14px 18px;min-height:0!important}
+ .mt-n{font-size:16.5px}.mt-h{font-size:16px}.mt-s{font-size:7.5px;letter-spacing:.6px}
+ .mapa-rutas{gap:8px}.mapa-ruta{padding:8px}.mapa-ruta span{font-size:8.5px;letter-spacing:.1em}.mapa-ruta strong{font-size:12px}.mapa-ruta small{font-size:10.5px}
+ .quienes-grid{gap:10px}.quien{padding:16px 14px}.quien strong{font-size:18px}.quien span{font-size:13px}
+ .persona{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.mapa .mapa-camino{transition:none!important;stroke-dashoffset:0!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -405,32 +461,15 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
           <a class="hero-secondary" href="#vision">Conoce Éxito Institute</a>
         </div>
       </div>
-      <div class="atlas" aria-label="Tres caminos hacia Patrimonio, Negocio y Decisiones">
-        <div class="atlas-head"><strong>El Atlas Éxito</strong><small>01 / 03</small></div>
-        <svg class="atlas-graphic" viewBox="0 0 560 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tres trayectorias que parten del mismo punto">
-          <defs><linearGradient id="soft-path" x1="0" x2="1"><stop stop-color="#789054"/><stop offset="1" stop-color="#d8e7b7"/></linearGradient></defs>
-          <g opacity=".48" stroke="#99ad7b" stroke-width=".6" fill="none">
-            <circle cx="138" cy="355" r="86"/><circle cx="138" cy="355" r="133"/><circle cx="138" cy="355" r="185" opacity=".4"/>
-            <path d="M138 130V555M25 355H535" stroke-dasharray="2 8"/>
-          </g>
-          <path class="route-shadow" d="M138 355 C205 274 240 135 351 140"/>
-          <path class="route-shadow" d="M138 355 C206 310 256 270 351 276"/>
-          <path class="route-shadow" d="M138 355 C208 389 267 424 351 435"/>
-          <path class="route" d="M138 355 C203 259 251 140 351 140"/>
-          <path class="route route-2" d="M138 355 C200 310 262 276 351 276"/>
-          <path class="route route-3" d="M138 355 C208 395 276 434 351 435"/>
-          <circle class="origin-outer" cx="138" cy="355" r="16"/>
-          <circle class="origin-outer" cx="138" cy="355" r="25" opacity=".35"/>
-          <circle class="origin-dot" cx="138" cy="355" r="4"/>
-          <g><circle class="node" cx="351" cy="140" r="7"/><circle class="node-in" cx="351" cy="140" r="2"/></g>
-          <g><circle class="node" cx="351" cy="276" r="7"/><circle class="node-in" cx="351" cy="276" r="2"/></g>
-          <g><circle class="node" cx="351" cy="435" r="7"/><circle class="node-in" cx="351" cy="435" r="2"/></g>
-          <text x="107" y="397" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#c1d5a4">ORIGEN</text>
-        </svg>
-        <a class="atlas-label one" href="#living-trust"><span class="label-number">01 — RUTA</span><span class="label-name">Patrimonio</span></a>
-        <a class="atlas-label two" href="#taxes"><span class="label-number">02 — RUTA</span><span class="label-name">Negocio</span></a>
-        <a class="atlas-label three" href="#coaching"><span class="label-number">03 — RUTA</span><span class="label-name">Decisiones</span></a>
-        <div class="atlas-footer">Un origen. Tres posibilidades.</div>
+      <!-- NOTA FRANK: "El Mapa Éxito" reemplaza al Atlas. Une lo que Esmeralda siempre dice (la estrella, el mapa, la telaraña y el camino): de "Hoy" a "Tu destino", pasando por las 6 áreas conectadas. Cada ruta lleva a su servicio. -->
+      <div class="atlas mapa">
+        <div class="atlas-head"><strong>El Mapa Éxito</strong><small>6 áreas · 3 rutas</small></div>
+        <svg class="mapa-svg" viewBox="0 0 560 470" role="img" aria-label="El Mapa Éxito: desde hoy hasta tu destino, pasando por seis áreas conectadas. Mentalidad en el centro, con Taxes, Real Estate, Finanzas, Business y Legal Entities alrededor."><g stroke="#6f7f5a" stroke-width="1" fill="none" opacity=".55"><path d="M280.0 100.0L422.7 203.6"/><path d="M422.7 203.6L368.2 371.4"/><path d="M368.2 371.4L191.8 371.4"/><path d="M191.8 371.4L137.3 203.6"/><path d="M137.3 203.6L280.0 100.0"/><path stroke-dasharray="2 6" d="M280.0 100.0L368.2 371.4"/><path stroke-dasharray="2 6" d="M422.7 203.6L191.8 371.4"/><path stroke-dasharray="2 6" d="M368.2 371.4L137.3 203.6"/><path stroke-dasharray="2 6" d="M191.8 371.4L280.0 100.0"/><path stroke-dasharray="2 6" d="M137.3 203.6L422.7 203.6"/><path d="M280 250L280.0 100.0"/><path d="M280 250L422.7 203.6"/><path d="M280 250L368.2 371.4"/><path d="M280 250L191.8 371.4"/><path d="M280 250L137.3 203.6"/></g><path d="M40 440C110 430 165 405 192 371C220 335 250 285 280 250C315 215 390 222 423 204C465 182 490 110 505 48" fill="none" stroke="#b8c48a" stroke-width="1.2" stroke-dasharray="3 7" opacity=".45"/><path class="mapa-camino" pathLength="1" d="M40 440C110 430 165 405 192 371C220 335 250 285 280 250C315 215 390 222 423 204C465 182 490 110 505 48" fill="none" stroke="#dae3bc" stroke-width="2.2" stroke-linecap="round"/><g class="mapa-hoy"><circle cx="40" cy="440" r="13" fill="none" stroke="#b9c893" opacity=".6"/><circle cx="40" cy="440" r="4.5" fill="#f6f3de"/><text class="mt-h" x="62" y="445" fill="#c8d79e" font-family="Arial,sans-serif" font-weight="700" letter-spacing="2.4">HOY</text></g><g class="mapa-destino"><circle cx="505" cy="48" r="20" fill="none" stroke="#dae3bc" opacity=".55"/><circle cx="505" cy="48" r="9" fill="#dae3bc"/><text class="mt-h" x="476" y="53" text-anchor="end" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700" letter-spacing="2.4">TU DESTINO</text></g><g class="mapa-n" data-r="2"><circle cx="280.0" cy="100.0" r="44" fill="#22281b" stroke="#b8c48a" stroke-width="1.6"/><text x="280.0" y="105.0" text-anchor="middle" class="mt-n" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700"><tspan x="280.0" dy="0">Taxes</tspan></text></g><g class="mapa-n" data-r="1"><circle cx="422.7" cy="203.6" r="44" fill="#22281b" stroke="#b8c48a" stroke-width="1.6"/><text x="422.7" y="200.6" text-anchor="middle" class="mt-n" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700"><tspan x="422.7" dy="0">Real</tspan><tspan x="422.7" dy="1.15em">Estate</tspan></text></g><g class="mapa-n" data-r="2"><circle cx="368.2" cy="371.4" r="44" fill="#22281b" stroke="#b8c48a" stroke-width="1.6"/><text x="368.2" y="376.4" text-anchor="middle" class="mt-n" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700"><tspan x="368.2" dy="0">Finanzas</tspan></text></g><g class="mapa-n" data-r="2"><circle cx="191.8" cy="371.4" r="44" fill="#22281b" stroke="#b8c48a" stroke-width="1.6"/><text x="191.8" y="376.4" text-anchor="middle" class="mt-n" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700"><tspan x="191.8" dy="0">Business</tspan></text></g><g class="mapa-n" data-r="1"><circle cx="137.3" cy="203.6" r="44" fill="#22281b" stroke="#b8c48a" stroke-width="1.6"/><text x="137.3" y="200.6" text-anchor="middle" class="mt-n" fill="#f3f3e9" font-family="Arial,sans-serif" font-weight="700"><tspan x="137.3" dy="0">Legal</tspan><tspan x="137.3" dy="1.15em">Entities</tspan></text></g><g class="mapa-n" data-r="3"><circle cx="280" cy="250" r="70" fill="none" stroke="#b8c48a" stroke-opacity=".3"/><circle cx="280" cy="250" r="58" fill="#b8c48a"/><text x="280" y="253" text-anchor="middle" fill="#1b2116" font-family="Georgia,serif" font-size="20">Mentalidad</text><text x="280" y="271" text-anchor="middle" fill="#2c3a22" font-family="Arial,sans-serif" class="mt-s" font-weight="700" letter-spacing="1.2">EL CENTRO DE TODO</text></g></svg>
+        <div class="mapa-rutas">
+          <a class="mapa-ruta" data-r="1" href="#living-trust"><span>01 · Ruta</span><strong>Patrimonio</strong><small>Living Trust</small></a>
+          <a class="mapa-ruta" data-r="2" href="#taxes"><span>02 · Ruta</span><strong>Negocio</strong><small>Taxes y Bookkeeping</small></a>
+          <a class="mapa-ruta" data-r="3" href="#coaching"><span>03 · Ruta</span><strong>Decisiones</strong><small>Coaching</small></a>
+        </div>
       </div>
     </div>
     <div class="hero-index" aria-label="Explorar las tres áreas">
@@ -532,6 +571,12 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
     <div class="container">
       <div class="vision-content">
         <div class="eyebrow">Lo que nos une</div>
+        <!-- NOTA FRANK: pedido de Fer: mostrar a quién atendemos (restaurantes, construcción, salones) con dibujos de la misma línea del mapa. -->
+        <div class="quienes" aria-labelledby="quienes-title">
+          <p class="quienes-title" id="quienes-title">A quién acompañamos</p>
+          <div class="quienes-grid"><div class="quien"><svg class="quien-ico" viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke="#59662d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M14 40a18 18 0 0 1 36 0M32 22v-4M29 18h6M8 46h48"/></svg><strong>Restaurantes</strong><span>Ventas, empleados y Sales Tax en orden.</span></div><div class="quien"><svg class="quien-ico" viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke="#59662d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42h44M14 42a18 18 0 0 1 36 0M27 25v17M37 25v17M24 25h16"/><path d="M8 48h48"/></svg><strong>Construcción</strong><span>Proyectos, nómina y gastos bajo control.</span></div><div class="quien"><svg class="quien-ico" viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke="#59662d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="44" r="7"/><circle cx="44" cy="44" r="7"/><path d="M25 39 46 14M39 39 18 14"/></svg><strong>Salones de belleza</strong><span>Tu salón crece con números claros.</span></div><div class="quien"><svg class="quien-ico" viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke="#59662d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 32 12l22 18M16 26v22h32V26M28 48V36h8v12"/></svg><strong>Familias</strong><span>Tu casa y tus bienes, protegidos.</span></div></div>
+          <p class="quienes-cierre">Y cualquier negocio latino que quiera crecer con orden.</p>
+        </div>
         <div class="vision-right">
           <h2 class="serif" id="vision-title">Distintos servicios.<br>Una misma intención: <em>ayudarte a avanzar con claridad.</em></h2>
           <p>Desde la organización de decisiones patrimoniales hasta el manejo de información financiera y el acompañamiento empresarial, Éxito Institute reúne propuestas de servicio con objetivos y alcances diferentes.</p>
@@ -553,21 +598,41 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
         <div class="founder-initial" aria-hidden="true">E</div>
         <div class="art-bottom">
           <strong>Esmeralda<br>Espinoza.</strong>
-          <span>Fotografía oficial por incorporar</span>
+          <span>Fundadora de Éxito Institute</span>
         </div>
       </div>
       <div class="founder-copy">
         <div class="eyebrow">La fundadora</div>
         <h2 class="serif" id="founder-title">Conoce a <em>Esmeralda Espinoza.</em></h2>
-        <p>Esmeralda es la fundadora de Éxito Institute.</p>
-        <p>Su visión educativa está orientada a ayudar a las personas a comprender mejor temas relacionados con negocios, dinero y el sistema estadounidense, con un enfoque en información práctica y decisiones más claras.</p>
-        <p>Esa visión también se refleja en MEscuela, su iniciativa educativa centrada en mentalidad, educación y conexiones.</p>
+        <!-- NOTA FRANK: historia tomada (con palabras propias) de esmeraldaespinoza.com/acerca-de-mi. Se quitó MEscuela (pausada). -->
+        <p>Esmeralda es la fundadora de Éxito Institute y de Espinoza Financial &amp; Insurance Services.</p>
+        <p>Llegó a Estados Unidos con muchas ganas de salir adelante y con la misma confusión que sienten hoy muchos de sus clientes. Se equivocó, le tuvo miedo al sistema y aprendió algo que le cambió el camino: aquí no basta con trabajar duro. Hay que trabajar con estructura.</p>
+        <p>Hoy su propósito es uno: <strong>más latinos millonarios</strong>. Enseña cómo funciona el <strong>sistema americano</strong> (impuestos, empresas, finanzas y bienes raíces) para que cada familia y cada negocio lo use a su favor, siempre dentro de la ley.</p>
         <a class="arrow-link" href="Coaching.html">Ver Private Coaching
           <svg aria-hidden="true" viewBox="0 0 28 14" fill="none"><path d="M1 7h26m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.3"/></svg>
         </a>
       </div>
     </div>
-  </section>
+    <!-- NOTA FRANK: familia emprendedora y mentores, como en su página anterior. Faltan fotos y redes de cada persona, y 2 mentores por confirmar (Instituto Monroe y el asesor de impuestos de Robert Kiyosaki). -->
+    <div class="container familia">
+      <div class="familia-head">
+        <div class="eyebrow">Su familia, sus empresas</div>
+        <h3 class="serif">Enseña lo que vive.</h3>
+        <p>Esmeralda viene de una familia de emprendedores con negocios que van desde los bienes raíces hasta el campo.</p>
+      </div>
+      <div class="familia-grid">
+        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Abelino Espinoza-Sánchez</strong><span>Realtor</span></div>
+        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Abelino Espinoza</strong><span>CEO de Apple Creek Farms</span></div>
+        <div class="persona"><span class="persona-ini" aria-hidden="true">FE</span><strong>Fidelia Espinoza</strong><span>CEO de Fidelia Espinoza – FE</span></div>
+        <div class="persona persona-ee"><span class="persona-ini" aria-hidden="true">EE</span><strong>Esmeralda Espinoza</strong><span>CEO de Éxito Institute y Espinoza Financial &amp; Insurance Services</span></div>
+        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Alan Espinoza-Sánchez</strong><span>CEO de DeOne</span></div>
+      </div>
+      <div class="mentores">
+        <p>Se ha formado con referentes en mentalidad y crecimiento, y lo que aprende lo aplica con sus clientes:</p>
+        <ul class="mentores-lista"><li>Tony Robbins</li><li>Bob Proctor</li><li>Jim Rohn</li><li>Joe Dispenza</li></ul>
+      </div>
+    </div>
+</section>
 
   <section class="closing" id="elegir" aria-labelledby="closing-title">
     <div class="container">
@@ -701,5 +766,8 @@ var c=get();if(c==='si')loadPixel();else if(!c)document.getElementById('ck').hid
 })();
 </script>
 
+<script>/* NOTA FRANK: Mapa Éxito: resaltar rutas y dibujar el camino */(function(){var m=document.querySelector(".mapa");if(!m)return;
+m.querySelectorAll(".mapa-ruta").forEach(function(a){var on=function(){m.setAttribute("data-ruta",a.getAttribute("data-r"))},off=function(){m.removeAttribute("data-ruta")};a.addEventListener("mouseenter",on);a.addEventListener("focus",on);a.addEventListener("mouseleave",off);a.addEventListener("blur",off)});
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){m.classList.add("pre");setTimeout(function(){requestAnimationFrame(function(){m.classList.add("go")})},350)}})();</script>
 </body>
 </html>

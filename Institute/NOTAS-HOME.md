@@ -40,3 +40,10 @@ Original guardado en `..\Institute-antes\Home.html`. Cada cambio lleva un coment
 - La imagen para compartir en redes (og:image) hoy es el logo. Lo ideal es una imagen de 1200 x 630 px; cuando exista, se cambia en la etiqueta og:image y twitter:image.
 - Cuando el sitio esté publicado: dar de alta el dominio en Google Search Console y enviar el `sitemap.xml`.
 - Si al publicar Home pasa a llamarse `index.html` (la portada del dominio), hay que cambiar `Home.html` por `/` en el canonical, og:url, el JSON-LD y el sitemap, y los enlaces "Home.html" de las otras páginas.
+
+## Cambios pedidos por Fer (diciembre 2026)
+- **"El Mapa Éxito"** reemplaza al dibujo de la derecha del inicio: la estrella como mapa, con un camino de "Hoy" a "Tu destino" que pasa por las 6 áreas. Las 3 rutas (Patrimonio, Negocio, Decisiones) iluminan sus áreas y llevan a cada servicio.
+- **"A quién acompañamos"** en el espacio vacío de "Lo que nos une": restaurantes, construcción, salones de belleza y familias, con dibujos de línea.
+- **Conoce a Esmeralda** más completo: su historia (con palabras propias, desde su página anterior), "más latinos millonarios", "sistema americano", su familia emprendedora con la empresa de cada uno y sus mentores.
+- **Se quitó MEscuela.**
+- Pendiente: foto de Esmeralda y de la familia, redes de cada persona y los 2 mentores por confirmar.

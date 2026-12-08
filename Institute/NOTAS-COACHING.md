@@ -45,3 +45,11 @@ Cada número coincide con el comentario `NOTA FRANK #N` dentro de la página. Or
 - Cuando el sitio esté publicado: dar de alta el dominio en Google Search Console y enviar el `sitemap.xml`.
 - Crear en Stripe el enlace de pago de Clarity ($375) y ponerlo en lugar de `STRIPE_LINK_CLARITY`. Que al pagar lleve a `gracias.html`. Hasta entonces ese botón no funciona.
 - Aprobar o quitar el abono de Clarity (NOTA FRANK #15).
+
+## Cambios pedidos por Fer (diciembre 2026)
+- **La estrella de Esmeralda** en el espacio vacío de "Tu negocio necesita decisiones": Mentalidad al centro y Taxes, Real Estate, Finanzas, Business y Legal Entities alrededor, redibujada con la estética de la web. Al tocar cada área aparece una decisión típica de esa área.
+- **"Más latinos millonarios" y "sistema americano"** en la sección de Esmeralda.
+- **Se quitó MEscuela** (pausada). En su lugar van sus mentores: Tony Robbins, Bob Proctor, Jim Rohn y Joe Dispenza.
+- **Testimonios ordenados** con el mismo diseño que en Taxes.
+- Se corrigió el dibujo del inicio: las etiquetas tapaban "Tu negocio".
+- Pendiente: **foto de Esmeralda** (va en el recuadro de "Conoce a la persona…") y los 2 mentores por confirmar (Instituto Monroe y el asesor de impuestos de Kiyosaki).

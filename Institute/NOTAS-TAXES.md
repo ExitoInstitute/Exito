@@ -46,3 +46,10 @@ Precios: solo los que ya estaban en la página ($7,000 pago anual; 6 pagos de $2
 - La imagen para compartir en redes (og:image) hoy es el logo. Lo ideal es una imagen de 1200 x 630 px; cuando exista, se cambia en la etiqueta og:image y twitter:image.
 - Cuando el sitio esté publicado: dar de alta el dominio en Google Search Console y enviar el `sitemap.xml`.
 - Confirmar que el WhatsApp +1 (510) 909-8823 es el canal correcto para las dudas de Taxes (si es otro, se cambia en `CONTACT_URL`).
+
+## Cambios pedidos por Fer (diciembre 2026)
+- **4 áreas conectadas** (antes 3), igual que el banner de fin de año: Bookkeeping, Payroll, Tax Preparation y Tax Planning & Strategy. Las revisiones (trimestral, de cierre de año y anual) ahora se presentan como la cuarta área.
+- **Servicios adicionales** con "Precio a consultar": reportes trimestrales de Sales Tax, auditoría interna de Sales Tax y representación y/o asesoría en auditoría. Pensados para restaurantes y negocios que venden productos físicos. El botón abre WhatsApp con el mensaje listo.
+- **Testimonios ordenados**: 3 + 3 en computadora, 2 por fila en tablet y 1 en celular, con el mismo diseño que en Coaching.
+- **"Ahorras $5,000 frente a las cuotas"** ya se lee (antes era letra clara sobre fondo claro).
+- Pendiente: el mentor de impuestos de Esmeralda (el asesor de Robert Kiyosaki), cuando confirmen el nombre.
