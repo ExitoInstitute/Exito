@@ -5877,6 +5877,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .ff-pay-session{margin-top:16px}
 .footer-linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer;text-align:left}
 </style><style>/* NOTA FRANK: ajustes de contraste (revisión WCAG AA) */.paper-line span{color:#26321a!important}.problem-grid article > span,.exito-benefits li > span,.steps-grid li > span{color:#4d6535!important}@media (min-width:641px) and (max-width:1199px){.steps-grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px}.steps-grid>li{flex:0 1 calc((100% - 24px)/3);min-width:0}}.doc-number{color:#4d6535!important}.estimate-slim span{color:#4f6435!important}.plan-card.exito .text-link{color:#d5e2b7;text-decoration:underline}</style>
+<style>/* NOTA FRANK: usabilidad según la guía (áreas de toque de 24 px o más, foco visible) */header nav a,footer a,footer button,.portal-link,.linkbtn{padding-top:4px;padding-bottom:4px}.checkbox-line input{width:26px!important;height:26px!important}.form-required-note{margin:0 0 12px;font-size:.92rem;color:#4a5142}</style>
 </head>
 <body>
 <a class="skip-link" href="#inicio">Saltar al contenido</a>
@@ -5921,7 +5922,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 <p class="editorial-context">Documentos preparados en Trust &amp; Will. Éxito Institute te da ayuda administrativa y educativa en español, no asesoría legal.</p>
 </div>
-<div aria-label="Ilustración de cinco documentos de planificación patrimonial; no representa documentos legales reales" class="hero-graphic">
+<div role="img" aria-label="Ilustración de cinco documentos de planificación patrimonial; no representa documentos legales reales" class="hero-graphic">
 <div aria-hidden="true" class="hero-orbit"></div>
 <div aria-hidden="true" class="paper-stack">
 <div class="paper-top"><span class="paper-wordmark">ÉXITO INSTITUTE</span><span class="paper-stamp"><img loading="lazy" alt="Monograma de Éxito Institute" aria-hidden="true" decoding="async" height="2000" src="img/monograma-exito-institute.png" width="2000"/></span></div>
@@ -6496,6 +6497,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="form-sub">La llamada de orientación es gratis y no te obliga a contratar.</p>
 <noscript><div class="noscript">Si el botón no funciona, también puedes llamar al <a href="tel:+15103409093">+1 (510) 340-9093</a>.</div></noscript>
 <form id="callForm">
+<p class="form-required-note">Los campos con * son obligatorios.</p>
 <div aria-hidden="true" style="position:absolute;left:-9999px"><label>No llenar<input autocomplete="off" name="_gotcha" tabindex="-1"/></label></div>
 <div class="form-grid">
 <div class="field"><label for="callFirst">Nombre *</label><input autocomplete="given-name" id="callFirst" maxlength="80" name="nombre" placeholder="Tu nombre" required=""/></div>
@@ -6655,6 +6657,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 <noscript><div class="noscript">Si no puedes usar el formulario, llama al <a href="tel:+15103409093">+1 (510) 340-9093</a> para pedir tu llamada previa.</div></noscript>
 <form id="sessionPrequalForm">
+<p class="form-required-note">Los campos con * son obligatorios.</p>
 <div aria-hidden="true" style="position:absolute;left:-9999px"><label>No llenar<input autocomplete="off" name="_gotcha" tabindex="-1"/></label></div>
 <div class="form-grid">
 <div class="field"><label for="prequalFirst">Nombre *</label><input autocomplete="given-name" id="prequalFirst" maxlength="80" name="nombre" placeholder="Tu nombre" required=""/></div>
@@ -6874,8 +6877,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     }
     const phone=form.querySelector('input[type="tel"]');
     if(!getPhone(phone)){
-      status(form,"Revisa el teléfono: escribe un número de Estados Unidos con diez dígitos, incluido el código de área.","error");
-      phone?.focus();return false;
+      // NOTA FRANK: guía de usabilidad: el error se muestra junto al campo y se conservan las demás respuestas.
+      const msg="Revisa el teléfono: escribe un número de Estados Unidos con diez dígitos, incluido el código de área. Ejemplo: (510) 555-0123.";
+      status(form,msg,"error");
+      if(phone){phone.setAttribute("aria-invalid","true");phone.setCustomValidity(msg);phone.reportValidity();phone.addEventListener("input",()=>{phone.setCustomValidity("");phone.removeAttribute("aria-invalid")},{once:true});phone.focus();}
+      return false;
     }
     return true;
   }

@@ -32,6 +32,7 @@ footer a,footer button{margin-right:14px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 </style>
 <style>/* NOTA FRANK: ajustes de contraste (revisión WCAG AA) */</style>
+<style>/* NOTA FRANK: usabilidad según la guía (áreas de toque de 24 px o más, foco visible) */header nav a,footer a,footer button,.portal-link,.linkbtn{padding-top:4px;padding-bottom:4px}</style>
 </head>
 <body>
 <main class="wrap">
@@ -94,6 +95,11 @@ var c=get();if(c==='si')loadPixel();else if(!c)document.getElementById('ck').hid
   var v=Number(q.get("v"));
   if(!NOMBRES[plan])plan="";
   if(!(v>0&&v<100000))v=0;
+  // NOTA FRANK: guía de usabilidad (estado real): si la página se abre sin datos de compra, no afirmamos que hubo una compra.
+  if(!plan){
+    document.querySelector("h1").textContent="Gracias por confiar en Éxito Institute.";
+    document.getElementById("resumen").textContent="Si acabas de pagar, en unos minutos te llega el recibo de Stripe a tu correo. Si no lo ves, revisa la carpeta de spam o llama a la oficina al +1 (510) 340-9093.";
+  }
   if(plan){
     document.getElementById("resumen").textContent="Compraste: "+NOMBRES[plan]+". Tu pago se procesó con Stripe y te llegará un recibo a tu correo.";
     var pasos=document.getElementById("listaPasos");

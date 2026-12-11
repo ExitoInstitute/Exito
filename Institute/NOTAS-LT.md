@@ -218,3 +218,11 @@ Recuerda: Hormozi avisa que en servicios con mucho costo de trabajo conviene una
 - Por qué: quien acaba de comprar es quien más fácil vuelve a comprar, y conviene ofrecerle la solución al siguiente problema en ese momento [$100M Money Models — Classic Upsell, p. 81]. Abonar lo ya pagado a algo mayor hace que más gente acepte [$100M Money Models — Rollover Upsell, p. 104]. No es descuento: es lo mismo que ya ofrecemos con la sesión de $250.
 - **Decidir:** el plazo de 30 días para cambiarse de plan con abono. En el Básico, solo mientras no haya empezado a llenar sus datos.
 - Control: si alguien paga una mejora sin compra anterior con ese correo, la hoja de Sheets lo marca "REVISAR" y el correo de aviso lo dice.
+
+## Guía de usabilidad aplicada (diciembre 2026)
+- Enlaces del menú y del pie con área de toque de 24 px o más (antes había de 19 a 23 px). Casillas de permiso más grandes (26 px).
+- Formularios: aviso "Los campos con * son obligatorios". Si el teléfono está mal, el error aparece junto al campo con un ejemplo y las demás respuestas no se borran.
+- Página de gracias: si se abre sin datos de compra, ya no dice "Recibimos tu compra"; explica dónde buscar el recibo.
+- Foco visible con teclado en la estrella de Coaching y en las rutas del Mapa del Home.
+- Ilustración de documentos de LT marcada como imagen para lectores de pantalla.
+- Pendiente por decisión del dueño: palabras en inglés del Mapa y la estrella (la guía pide usar las palabras del público).
