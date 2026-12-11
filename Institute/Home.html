@@ -416,6 +416,20 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
 @media (prefers-reduced-motion:reduce){.mapa .mapa-camino{transition:none!important;stroke-dashoffset:0!important}}
 </style>
 <style>/* NOTA FRANK: usabilidad según la guía (áreas de toque de 24 px o más, foco visible) */header nav a,footer a,footer button,.portal-link,.linkbtn{padding-top:4px;padding-bottom:4px}.mapa-ruta:focus-visible{outline:3px solid #d8ed9a;outline-offset:3px}</style>
+<style>/* NOTA FRANK: fotos oficiales (retrato, familia, mentores) */
+.founder-art.founder-foto{padding:0;min-height:0;margin:0;background:#e3e6d8}
+.founder-foto::before{display:none}
+.founder-foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.familia-foto{margin:0 auto 34px;max-width:1000px}
+.familia-foto img{display:block;width:100%;height:auto;border-radius:18px}
+.familia-foto figcaption{margin-top:12px;text-align:center;font-size:14px;color:#50594d}
+.persona .persona-cara{background-color:#e3e6d8;background-repeat:no-repeat;border:2px solid #fffdf9;box-shadow:0 0 0 1px #d6d9cb}
+.persona.persona-ee .persona-cara{border-color:#b8c48a}
+.mentores{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;align-items:center;text-align:left;max-width:900px}
+.mentores-foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.mentores .mentores-lista{justify-content:flex-start}
+@media (max-width:760px){.mentores{grid-template-columns:1fr;text-align:center;gap:24px}.mentores-foto{max-width:280px;margin:0 auto}.mentores .mentores-lista{justify-content:center}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -593,15 +607,8 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
   <section class="founder" id="esmeralda" aria-labelledby="founder-title">
     <div class="container founder-grid">
       <!-- No se incluye retrato inventado. Sustituir este bloque por una foto auténtica y autorizada cuando se entregue. -->
-      <div class="founder-art" aria-label="Espacio diseñado para una fotografía oficial de Esmeralda Espinoza">
-        <div class="art-top"><span>Éxito Institute</span><span>La fundadora / 01</span></div>
-        <div class="founder-orbit" aria-hidden="true"></div>
-        <div class="founder-initial" aria-hidden="true">E</div>
-        <div class="art-bottom">
-          <strong>Esmeralda<br>Espinoza.</strong>
-          <span>Fundadora de Éxito Institute</span>
-        </div>
-      </div>
+      <!-- NOTA FRANK: foto oficial de Esmeralda (diciembre 2026). -->
+      <figure class="founder-art founder-foto"><img src="img/esmeralda-espinoza-retrato.webp" alt="Esmeralda Espinoza, fundadora de Éxito Institute, sonriendo en su oficina" width="1000" height="1250" loading="lazy" decoding="async"/></figure>
       <div class="founder-copy">
         <div class="eyebrow">La fundadora</div>
         <h2 class="serif" id="founder-title">Conoce a <em>Esmeralda Espinoza.</em></h2>
@@ -621,16 +628,20 @@ a.arrow-link{display:inline-flex;align-items:center;gap:17px;text-decoration:non
         <h3 class="serif">Enseña lo que vive.</h3>
         <p>Esmeralda viene de una familia de emprendedores con negocios que van desde los bienes raíces hasta el campo.</p>
       </div>
+      <figure class="familia-foto"><img src="img/familia-espinoza.webp" alt="Familia Espinoza frente a su casa: Abelino Espinoza-Sánchez, Esmeralda, su hijo menor, Abelino Espinoza y Alan Espinoza-Sánchez" width="1600" height="1066" loading="lazy" decoding="async"/><figcaption>De izquierda a derecha: Abelino Espinoza-Sánchez, Esmeralda, su hijo menor, Abelino Espinoza y Alan Espinoza-Sánchez.</figcaption></figure>
       <div class="familia-grid">
-        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Abelino Espinoza-Sánchez</strong><span>Realtor</span></div>
-        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Abelino Espinoza</strong><span>CEO de Apple Creek Farms</span></div>
+        <div class="persona"><span class="persona-ini persona-cara" aria-hidden="true" style="background-image:url(img/familia-espinoza.webp);background-size:1160px auto;background-position:-429px -318px"></span><strong>Abelino Espinoza-Sánchez</strong><span>Realtor</span></div>
+        <div class="persona"><span class="persona-ini persona-cara" aria-hidden="true" style="background-image:url(img/familia-espinoza.webp);background-size:1160px auto;background-position:-570px -323px"></span><strong>Abelino Espinoza</strong><span>CEO de Apple Creek Farms</span></div>
         <div class="persona"><span class="persona-ini" aria-hidden="true">FE</span><strong>Fidelia Espinoza</strong><span>CEO de Fidelia Espinoza – FE</span></div>
-        <div class="persona persona-ee"><span class="persona-ini" aria-hidden="true">EE</span><strong>Esmeralda Espinoza</strong><span>CEO de Éxito Institute y Espinoza Financial &amp; Insurance Services</span></div>
-        <div class="persona"><span class="persona-ini" aria-hidden="true">AE</span><strong>Alan Espinoza-Sánchez</strong><span>CEO de DeOne</span></div>
+        <div class="persona persona-ee"><span class="persona-ini persona-cara" aria-hidden="true" style="background-image:url(img/familia-espinoza.webp);background-size:1160px auto;background-position:-495px -350px"></span><strong>Esmeralda Espinoza</strong><span>CEO de Éxito Institute y Espinoza Financial &amp; Insurance Services</span></div>
+        <div class="persona"><span class="persona-ini persona-cara" aria-hidden="true" style="background-image:url(img/familia-espinoza.webp);background-size:1160px auto;background-position:-663px -327px"></span><strong>Alan Espinoza-Sánchez</strong><span>CEO de DeOne</span></div>
       </div>
       <div class="mentores">
+        <img class="mentores-foto" src="img/esmeralda-espinoza-leyendo.webp" alt="Esmeralda Espinoza leyendo un libro de Tony Robbins" width="800" height="1000" loading="lazy" decoding="async"/>
+        <div class="mentores-texto">
         <p>Se ha formado con referentes en mentalidad y crecimiento, y lo que aprende lo aplica con sus clientes:</p>
         <ul class="mentores-lista"><li>Tony Robbins</li><li>Bob Proctor</li><li>Jim Rohn</li><li>Joe Dispenza</li></ul>
+        </div>
       </div>
     </div>
 </section>

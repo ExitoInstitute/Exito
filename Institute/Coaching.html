@@ -575,6 +575,11 @@
 .hero-art .art-ring-label.a{top:4%;left:-20%}.hero-art .art-ring-label.b{top:44%;right:-34%}.hero-art .art-ring-label.c{bottom:4%;left:-14%}
 </style>
 <style>/* NOTA FRANK: usabilidad según la guía (áreas de toque de 24 px o más, foco visible) */header nav a,footer a,footer button,.portal-link,.linkbtn{padding-top:4px;padding-bottom:4px}.est-nodo:focus-visible circle,.est-centro:focus-visible circle{stroke:#22281b;stroke-width:4;stroke-opacity:1}</style>
+<style>/* NOTA FRANK: foto oficial en "Conoce a la persona" */
+.about-graphic.about-foto{padding:0;min-height:0;margin:0;background:#ecf0e1}
+.about-foto::before,.about-foto::after{display:none!important}
+.about-foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -647,11 +652,8 @@
 </section>
 <section aria-labelledby="esmeralda-title" class="section about" id="esmeralda">
 <div class="container about-grid">
-<div aria-label="Identidad editorial de Esmeralda Espinoza y Éxito Institute" class="about-graphic">
-<span class="graphic-top">ÉXITO INSTITUTE · EDUCACIÓN EMPRESARIAL</span>
-<div aria-hidden="true" class="esmeralda-name">Esmeralda<span>Espinoza.</span></div>
-<div class="graphic-bottom"><span>EDUCACIÓN</span><span>CLARIDAD</span><span>DIRECCIÓN</span></div>
-</div>
+<!-- NOTA FRANK: foto oficial de Esmeralda trabajando (diciembre 2026). -->
+<figure class="about-graphic about-foto"><img src="img/esmeralda-espinoza-trabajando.webp" alt="Esmeralda Espinoza trabajando en su computadora" width="1000" height="1250" loading="lazy" decoding="async"/></figure>
 <div class="about-copy">
 <span class="eyebrow">La persona detrás del coaching</span>
 <h2 id="esmeralda-title">Conoce a la persona con la que trabajarás tus decisiones de negocio.</h2>

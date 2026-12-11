@@ -47,3 +47,7 @@ Original guardado en `..\Institute-antes\Home.html`. Cada cambio lleva un coment
 - **Conoce a Esmeralda** más completo: su historia (con palabras propias, desde su página anterior), "más latinos millonarios", "sistema americano", su familia emprendedora con la empresa de cada uno y sus mentores.
 - **Se quitó MEscuela.**
 - Pendiente: foto de Esmeralda y de la familia, redes de cada persona y los 2 mentores por confirmar.
+
+## Fotos oficiales (diciembre 2026)
+- "Conoce a Esmeralda": retrato con saco gris. Familia: foto frente a la casa, con pie de foto y la cara de cada persona en su tarjeta (Fidelia queda con iniciales hasta tener su foto). Mentores: Esmeralda leyendo un libro de Tony Robbins.
+- Fotos optimizadas en img/ (WebP, de 80 a 300 KB) y con carga diferida.

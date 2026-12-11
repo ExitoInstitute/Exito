@@ -53,3 +53,6 @@ Cada número coincide con el comentario `NOTA FRANK #N` dentro de la página. Or
 - **Testimonios ordenados** con el mismo diseño que en Taxes.
 - Se corrigió el dibujo del inicio: las etiquetas tapaban "Tu negocio".
 - Pendiente: **foto de Esmeralda** (va en el recuadro de "Conoce a la persona…") y los 2 mentores por confirmar (Instituto Monroe y el asesor de impuestos de Kiyosaki).
+
+## Foto oficial (diciembre 2026)
+- "Conoce a la persona con la que trabajarás": Esmeralda trabajando en su computadora.
