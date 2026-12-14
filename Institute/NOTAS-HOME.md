@@ -51,3 +51,11 @@ Original guardado en `..\Institute-antes\Home.html`. Cada cambio lleva un coment
 ## Fotos oficiales (diciembre 2026)
 - "Conoce a Esmeralda": retrato con saco gris. Familia: foto frente a la casa, con pie de foto y la cara de cada persona en su tarjeta (Fidelia queda con iniciales hasta tener su foto). Mentores: Esmeralda leyendo un libro de Tony Robbins.
 - Fotos optimizadas en img/ (WebP, de 80 a 300 KB) y con carga diferida.
+
+## SEO (diciembre 2026)
+- Canónicas, Open Graph, robots.txt y sitemap apuntaban a "https://DOMINIO" (dirección que no existe). Ahora apuntan a la dirección publicada. Al pasar al dominio propio hay que reemplazar esa dirección en todos los archivos.
+- Imagen para compartir (1200 × 630) en cada página: Home con el retrato de Esmeralda, Living Trust con la familia frente a la casa, Taxes con Esmeralda trabajando y Coaching con la foto de camisa a rayas.
+- Datos para Google: Esmeralda como fundadora, con foto y sus redes @maslatinosmillonarios; Taxes con sus 4 áreas y los servicios adicionales de Sales Tax.
+- Páginas legales con descripción y canónica. index.html lleva al Home. Sitemap con fechas actualizadas.
+- La guía de contenido del equipo de marketing ya no aparece en Google (noindex).
+- Pendiente: dominio propio, alta en Google Search Console (enviar el sitemap), perfil de Google Business y decidir un solo teléfono principal (la web usa 510-340-9093 y los datos para Google 510-909-8823).

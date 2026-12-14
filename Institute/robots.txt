@@ -1,6 +1,6 @@
-# NOTA FRANK #1: DOMINIO es un marcador; cambiarlo por el dominio real cuando exista.
+# NOTA FRANK #1: hoy apunta a la dirección publicada en GitHub Pages; cambiarla por el dominio propio al mudarse.
 # gracias.html no se bloquea aquí: lleva meta robots noindex, y Google necesita poder leerla para ver ese noindex.
 User-agent: *
 Allow: /
 
-Sitemap: https://DOMINIO/sitemap.xml
+Sitemap: https://exitoinstitute.github.io/Exito/Institute/sitemap.xml
